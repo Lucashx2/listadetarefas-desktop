@@ -1,76 +1,100 @@
-# Lista de Tarefas - Cliente Desktop (JavaFX)
+# Projeto Full-Stack: Lista de Tarefas
 
-Este é o cliente Desktop para o projeto Full-Stack "Lista de Tarefas". A aplicação foi desenvolvida em Java com o framework JavaFX, criando uma interface nativa que consome a mesma API REST utilizada pelo [cliente Web (Angular)](https://github.com/RafaelSilvaGomes/lista-tarefas-web.git).
+Este repositório principal descreve a arquitetura e o funcionamento de uma aplicação completa de gerenciamento de tarefas. A solução é composta por três projetos independentes: um backend (API REST), um cliente web (Angular) e um cliente desktop (JavaFX).
 
-## Arquitetura do Projeto
+---
 
-O sistema completo é dividido em três partes que se comunicam de forma desacoplada
+## Arquitetura da Solução
 
-Este repositório (`lista-tarefas-desktop`) contém o código-fonte apenas do **Cliente Desktop**.
+O sistema foi desenhado com uma arquitetura de microsserviços desacoplada, onde múltiplos clientes consomem uma API central para garantir consistência dos dados.
 
-## Pré-requisitos
+-   **1. Backend (API REST):**
+    -   **Repositório:** `https://github.com/Lucashx2/listadetarefas-api`
+    -   **Descrição:** API central construída com **Java e Spring Boot**. Gerencia todas as operações CRUD e utiliza um banco de dados em memória **H2**.
 
-Para compilar e executar esta aplicação, você precisará ter o seguinte software instalado:
+-   **2. Frontend Web (Angular):**
+    -   **Repositório:** `https://github.com/Lucashx2/lista-tarefas-web`
+    -   **Descrição:** Cliente web moderno e responsivo construído com **Angular**. Consome a API para fornecer uma experiência de usuário fluida no navegador.
 
-* **Java Development Kit (JDK)**: Versão **17** ou superior.
-    * *Recomendação:* [Adoptium OpenJDK 17](https://adoptium.net/).
-* **Apache Maven**: Ferramenta de automação de build.
-    * *Nota:* IDEs como o IntelliJ IDEA já vêm com uma versão embutida.
-* **IDE Java**:
-    * *Recomendação:* [IntelliJ IDEA Community Edition](https://www.jetbrains.com/idea/download/).
-* **Scene Builder**: Ferramenta para visualizar e editar os arquivos `.fxml` da interface.
-    * *Recomendação:* [Gluon Scene Builder para Java 17+](https://gluonhq.com/products/scene-builder/).
-* **Git**: Para clonar o repositório.
+-   **3. Frontend Desktop (JavaFX):**
+    -   **Repositório:** `https://github.com/Lucashx2/lista-tarefas-desktop`
+    -   **Descrição:** Cliente desktop nativo construído com **Java e JavaFX**. Oferece uma interface rica e integrada ao sistema operacional, consumindo a mesma API.
 
-**⚠️ Importante:** Para que o cliente desktop funcione, a **[API do backend (`lista-tarefas-api`)](https://github.com/RafaelSilvaGomes/lista-tarefas-api) precisa estar em execução**.
+---
 
-## Como Executar o Projeto
+## Pré-requisitos de Ambiente
 
-Siga os passos abaixo para rodar a aplicação desktop.
+Para compilar e executar a solução completa, você precisará do seguinte software instalado:
 
-#### 1. Clonar o Repositório Completo
-Se você ainda não o fez, clone o repositório principal que contém os três projetos.
+* **Git**: Para clonar os repositórios.
+* **Java Development Kit (JDK)**: Versão **17** ou superior. (Recomendação: [Adoptium OpenJDK](https://adoptium.net/)).
+* **IDE Java**: (Recomendação: [IntelliJ IDEA Community](https://www.jetbrains.com/idea/download/)).
+* **Node.js**: Para o ambiente do cliente Angular. (Recomendação: v18 ou superior).
+* **Angular CLI**: Interface de linha de comando para Angular (`npm install -g @angular/cli`).
+* **Apache Maven**: Ferramenta de build (geralmente já vem embutida nas IDEs Java).
 
-```bash
-git clone https://github.com/RafaelSilvaGomes/lista-tarefas-desktop.git
-```
+---
 
-#### 2. Iniciar o Backend (API)
-Esta é a etapa mais crucial. O cliente desktop precisa da API para buscar e salvar os dados.
+## Como Executar o Projeto Completo
 
-1.  Abra o projeto `lista-tarefas-api` na sua IDE.
-2.  Aguarde a IDE baixar todas as dependências do Maven.
-3.  Encontre a classe principal (`ListaTarefasApiApplication.java`) e execute-a.
-4.  Verifique se o servidor subiu corretamente, na porta `8080`.
+Para que a solução funcione, a **API do backend deve ser iniciada primeiro**, pois ambos os clientes dependem dela.
 
-#### 3. Abrir e Executar o Projeto Desktop
+### Etapa 1: Iniciar o Backend (API)
 
-1.  Na sua IDE (IntelliJ IDEA), abra o projeto `lista-tarefas-desktop` como um novo projeto.
-    * Vá em `File` -> `Open...` e selecione a pasta `lista-tarefas-desktop`.
-2.  Aguarde a IDE reconhecer o projeto Maven e baixar as dependências declaradas no `pom.xml`. Se necessário, clique no ícone "Reload All Maven Projects".
-3.  Execute a aplicação:
-    * Navegue até `src/main/java/br/com/curso/listadetarefas/desktop/`.
-    * Encontre a classe `MainApp.java`.
-    * Clique com o botão direito sobre ela e selecione **`Run 'MainApp.main()'`**.
+1.  Clone o repositório da API:
+    ```bash
+    git clone [https://github.com/Lucashx2/listadetarefas-api.git](https://github.com/Lucashx2/listadetarefas-api.git)
+    ```
+2.  Abra o projeto `lista-tarefas-api` em sua IDE Java.
+3.  Aguarde a IDE baixar todas as dependências do Maven.
+4.  Encontre a classe principal (`ListaTarefasApiApplication.java`) e execute-a.
+5.  Verifique no console se o servidor subiu corretamente. A API estará rodando em **`http://localhost:8080`**.
 
-A janela da aplicação desktop deve aparecer e, após alguns instantes, carregar as tarefas da API.
+### Etapa 2: Executar o Frontend Web (Angular)
 
-## Funcionalidades
+1.  Em um **novo terminal**, clone o repositório do cliente web:
+    ```bash
+    git clone [https://github.com/Lucashx2/lista-tarefas-web.git](https://github.com/Lucashx2/lista-tarefas-web.git)
+    ```
+2.  Navegue até a pasta do projeto: `cd lista-tarefas-web`
+3.  Instale as dependências: `npm install`
+4.  Inicie o servidor de desenvolvimento: `ng serve --open`
+5.  A aplicação web estará disponível em **`http://localhost:4200`**.
 
-O cliente desktop implementa o CRUD completo de tarefas:
+### Etapa 3: Executar o Frontend Desktop (JavaFX)
 
-* **Listar Tarefas**: Visualiza todas as tarefas existentes.
-*  **Adicionar Tarefas**: Cria novas tarefas.
-*  **Atualizar Tarefas**:
-    * Marca tarefas como concluídas através de um checkbox.
-    * Edita a descrição de uma tarefa com um duplo clique na célula.
-*  **Deletar Tarefas**: Remove tarefas da lista.
-*  **Sincronização Manual**: Um botão "Atualizar" busca os dados mais recentes do servidor, refletindo mudanças feitas por outros clientes (como a versão web).
+1.  Em um **novo terminal**, clone o repositório do cliente desktop:
+    ```bash
+    git clone [https://github.com/Lucashx2/lista-tarefas-desktop.git](https://github.com/Lucashx2/lista-tarefas-desktop.git)
+    ```
+2.  Na sua IDE Java, abra o projeto `lista-tarefas-desktop` (vá em `File` -> `Open...` e selecione a pasta).
+3.  Aguarde a IDE reconhecer o projeto Maven e baixar as dependências.
+4.  Execute a aplicação:
+    -   Navegue até `src/main/java/br/com/curso/listadetarefas/desktop/`.
+    -   Encontre a classe `MainApp.java`.
+    -   Clique com o botão direito sobre ela e selecione **`Run 'MainApp.main()'`**.
+5.  A janela da aplicação desktop será aberta e se conectará à API.
 
-## Tecnologias Utilizadas
+---
 
-* **Java 17**
-* **JavaFX 17**: Framework para a construção da interface gráfica.
-* **Maven**: Gerenciador de dependências e build do projeto.
-* **Jackson Databind**: Biblioteca para conversão de objetos Java para JSON e vice-versa.
-* **Scene Builder**: Ferramenta visual para design da interface FXML.
+## Funcionalidades Detalhadas
+
+Ambos os clientes implementam o CRUD completo de tarefas, com algumas particularidades.
+
+#### Cliente Web (Angular)
+-   **Listar Tarefas**: Visualiza todas as tarefas existentes.
+-   **Adicionar Tarefas**: Cria novas tarefas através de um formulário.
+-   **Atualizar Tarefas**: Marca tarefas como concluídas/pendentes com um clique.
+-   **Deletar Tarefas**: Remove tarefas da lista.
+
+#### Cliente Desktop (JavaFX)
+-   **Listar Tarefas**: Visualiza todas as tarefas em uma tabela.
+-   **Adicionar Tarefas**: Cria novas tarefas através de um campo de texto.
+-   **Atualizar Tarefas**:
+    -   Marca tarefas como concluídas através de um checkbox na tabela.
+    -   Edita a descrição de uma tarefa com um **duplo clique** na célula correspondente.
+-   **Deletar Tarefas**: Remove tarefas selecionadas da lista através do menu de contexto (clique direito).
+-   **Sincronização Manual**: Um botão "Atualizar" busca os dados mais recentes do servidor, refletindo mudanças feitas por outros clientes em tempo real.
+
+---
+**Autor:** Lucas Lopes Gonçalves
